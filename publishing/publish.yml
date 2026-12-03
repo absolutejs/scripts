@@ -90,6 +90,12 @@ jobs:
               if has check:package; then bun run check:package; fi
               # bun rewrites workspace: ranges to real versions; npm pack would not.
               bun pm pack --ignore-scripts --quiet --filename "$RUNNER_TEMP/out/$file"
+              # A package whose command is missing installs a dead `bin` link: renown 0.3.9
+              # built its CLI only in prepack (skipped here) and shipped without it.
+              listing=$(tar -tzf "$RUNNER_TEMP/out/$file")
+              for bin in $(jq -r '(.bin // {}) | if type == "string" then . else .[] end' package.json); do
+                printf '%s\n' "$listing" | grep -qxF "package/${bin#./}" || { echo "::error::$name@$version does not contain its command $bin"; exit 1; }
+              done
             )
             printf '%s\t%s\t%s\t%s\n' "$file" "$name" "$version" "$tag" >> "$RUNNER_TEMP/out/plan.tsv"
             echo "::endgroup::"
