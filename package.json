@@ -7,7 +7,7 @@
 	"bugs": {
 		"url": "https://github.com/absolutejs/scripts/issues"
 	},
-	"license": "BSL-1.1",
+	"license": "BUSL-1.1",
 	"scripts": {
 		"config": "absolute config",
 		"test": "echo \"Error: no test specified\" && exit 1",
