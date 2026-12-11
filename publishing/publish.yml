@@ -90,7 +90,7 @@ jobs:
           # alphabetically, and stop on a dependency cycle.
           if [ -f package.json ]; then
             bun --eval '
-              const { existsSync, readFileSync } = require("node:fs");
+              const { readFileSync } = require("node:fs");
               const { dirname } = require("node:path");
               const root = JSON.parse(readFileSync("package.json", "utf8"));
               const patterns = Array.isArray(root.workspaces) ? root.workspaces : (root.workspaces?.packages ?? []);
