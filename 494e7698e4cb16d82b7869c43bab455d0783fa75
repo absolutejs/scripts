@@ -1,0 +1,16 @@
+{
+  "bun": "1.4.2",
+  "command": [
+    "bash",
+    "-c",
+    "set -eo pipefail\ndiff -w publishing/publish.yml ../repo/.github/workflows/publish.yml\nbash -n publishing/rollout.sh\nbun -e '\nimport {strict as assert} from \"node:assert\";\nconst yaml=Bun.YAML.parse(await Bun.file(\"publishing/publish.yml\").text())\nconst steps=yaml.jobs.build.steps\nconst check=steps.findIndex(s=>s.run?.includes(\"verifyPackageNote.sh\"))\nassert(check>0)\nassert.match(steps[check].if,/github.repository == .absolutejs\\/absolutejs./)\nassert.match(steps[check+1].uses,/upload-artifact/)\nassert.equal(yaml.jobs.build.permissions.contents,\"read\")\nassert.equal(yaml.jobs.publish.needs,\"build\")\nfor (const job of Object.values(yaml.jobs)) for(const {run} of job.steps) if(run) assert.equal(Bun.spawnSync([\"bash\",\"-n\",\"-c\",run]).exitCode,0)\nconsole.log(\"Workflow and shell steps validated\")\n'"
+  ],
+  "contractVersion": 1,
+  "createdAt": "2026-12-21T18:48:48.074Z",
+  "sourceTree": "38300001fc285830c648cb40ababbf2d41de7631",
+  "attestation": {
+    "algorithm": "ed25519",
+    "keyId": "2d563b45c0c637e374f8316030014dffca46f48991751e0affbef7873caed4cc",
+    "signature": "4fKUPSmmyW3m4+QeLCvbZRdgnE47QBh/1wcPdD+JBXEEIsp18jPKPnj5iH7/pi+WIl9nkXGBwRO3/RAS5vEuBA=="
+  }
+}
