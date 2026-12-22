@@ -1,0 +1,7 @@
+name: Install AbsoluteJS patched Bun
+description: Verify and install the approved Linux x64 build for the checked-out project
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: bash "$GITHUB_ACTION_PATH/install.sh"
