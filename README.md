@@ -63,3 +63,9 @@ For more information on these technologies, refer to their official documentatio
 - [(https://elysiajs.com/)]
 - [(https://react.dev/)]
   \`\`\`
+
+## Patched Bun in package publishing
+
+Set the root `.bun-version` to `1.4.5+absolute.2` to select the checksum-verified Linux x64 runtime in `publishing/publish.yml`. Other repositories keep the previous stock Bun 1.4.2 default. BVM reads the same pin locally. For dedicated CI jobs, use the pinned composite action reference from the template after checkout. It rejects missing or mismatched pins.
+
+Test a runtime update with `bash publishing/patched-bun/test.sh`. Commit the installer and its tests first, then update the template's action commit, selection and corresponding project pins together. Roll out the template only to the intended repositories.
